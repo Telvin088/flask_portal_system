@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-200 via-purple-200 to-pink-200 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white/90 backdrop-blur-lg p-10 rounded-2xl shadow-2xl w-full max-w-md border border-blue-200 animate-fade-in">
+        
+        <!-- Title -->
+        <h2 class="text-3xl font-extrabold mb-8 text-center text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 tracking-tight drop-shadow-lg">
+            Student Login
+        </h2>
+
+        <!-- Form -->
+        <form class="space-y-6" action="" method="post">
+            {{ form.hidden_tag() }}
+
+            <div>
+                <label class="block mb-2 font-semibold text-blue-700">{{ form.student_id.label }}</label>
+                {{ form.student_id(class="w-full px-4 py-3 border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-blue-50 text-blue-900 shadow-sm transition-all duration-300 hover:shadow-md") }}
+            </div>
+
+            <div>
+                <label class="block mb-2 font-semibold text-purple-700">{{ form.password.label }}</label>
+                {{ form.password(class="w-full px-4 py-3 border border-purple-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400 bg-purple-50 text-purple-900 shadow-sm transition-all duration-300 hover:shadow-md") }}
+            </div>
+
+            <div>
+                {{ form.submit(class="w-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold shadow-lg hover:from-blue-700 hover:via-purple-700 hover:to-pink-700 transition-all duration-300 transform hover:scale-105") }}
+            </div>
+        </form>
+
+        <!-- Links -->
+        <div class="mt-6 text-center text-sm text-gray-500 space-y-2">
+            <p>
+                Don’t have an account? 
+                <a href="{{ url_for('main.signup') }}" class="text-blue-600 hover:underline font-medium transition duration-150">
+                    Sign up here
+                </a>
+            </p>
+            <p>
+                <a href="#" class="text-pink-600 hover:underline font-medium transition duration-150">
+                    Forgot your password?
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // 🎨 Add your animation logic here
+        // Example: gsap.from(".animate-fade-in", {opacity:0, scale:0.95, duration:1, ease:"power2.out"})
+    </script>
+
+</body>
+</html>
